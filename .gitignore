@@ -1,0 +1,25 @@
+# Build output / generated artifacts
+/build/
+*.app
+*.iconset
+/Unnatural
+
+# Swift / Xcode
+/.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Logs and local configuration
+*.log
+.env

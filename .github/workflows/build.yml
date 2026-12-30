@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Show toolchain
+        run: |
+          swiftc --version
+          xcode-select -p
+          ls /Library/Developer/CommandLineTools/SDKs/ 2>/dev/null || true
+
+      - name: Check shell script syntax
+        run: |
+          bash -n build.sh
+          bash -n install.sh
+          bash -n uninstall.sh
+          bash -n tests/run_tests.sh
+          test -x build.sh
+          test -x install.sh
+          test -x uninstall.sh
+          test -x tests/run_tests.sh
+
+      - name: Run shell regression tests
+        run: ./tests/run_tests.sh
+
+      - name: Build Unnatural.app
+        run: ./build.sh
+
+      - name: Validate bundle
+        run: |
+          test -x build/Unnatural.app/Contents/MacOS/Unnatural
+          test -f build/Unnatural.app/Contents/Info.plist
+          test -s build/Unnatural.app/Contents/Resources/Unnatural.icns
+          plutil -lint build/Unnatural.app/Contents/Info.plist
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/Unnatural.app/Contents/Info.plist)" = "io.github.fahads.Unnatural"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/Unnatural.app/Contents/Info.plist)" = "1.0.0"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' build/Unnatural.app/Contents/Info.plist)" = "Unnatural"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' build/Unnatural.app/Contents/Info.plist)" = "true"
+          codesign --verify --deep --strict build/Unnatural.app
+          codesign -dv build/Unnatural.app
