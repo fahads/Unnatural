@@ -46,7 +46,6 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">A tiny macOS menu bar utility</p>
       <h1 id="hero-title">Unnatural</h1>
       <p class="tagline">Because <em>natural</em> scrolling isn&rsquo;t always <em class="accent">natural</em>.</p>
       <p class="lede">Switch between natural and traditional scrolling from your Mac&rsquo;s menu bar. One click. That&rsquo;s it.</p>
@@ -60,10 +59,7 @@
       <p class="meta">Free &middot; Apple Silicon &middot; macOS 13+ &middot; v1.0.0 &middot; ~404&nbsp;KB</p>
     </div>
     <div class="hero-art">
-      <figure class="icon-stage">
-        <img src="assets/icon.svg" width="340" height="340" alt="Unnatural app icon: a white upward arrow and a teal downward arrow on a dark navy rounded square.">
-        <figcaption class="icon-caption"><span class="dot dot-white"></span> Up <span class="sep" aria-hidden="true">&middot;</span> <span class="dot dot-teal"></span> Down <span class="sep" aria-hidden="true">&mdash;</span> or is it?</figcaption>
-      </figure>
+      <img src="assets/icon.svg" width="340" height="340" alt="Unnatural app icon: a white upward arrow and a teal downward arrow on a dark navy rounded square.">
     </div>
   </div>
 </section>
@@ -72,7 +68,8 @@
 <section class="demo-section" id="demo" aria-labelledby="demo-title">
   <div class="wrap">
     <h2 id="demo-title">Which way feels right?</h2>
-    <p class="section-sub">Click the menu bar icon, then scroll inside the window. This is a simulation &mdash; your Mac&rsquo;s settings won&rsquo;t change.</p>
+    <p class="section-sub">Click the menu bar icon, then try scrolling.</p>
+    <p class="demo-note">This is a simulation. Your Mac&rsquo;s settings won&rsquo;t change.</p>
 
     <div class="mac-window" id="macWindow">
       <div class="menubar">
@@ -92,30 +89,42 @@
       </div>
       <div class="window-bar">
         <span class="traffic" aria-hidden="true"><i class="tl"></i><i class="ty"></i><i class="tg"></i></span>
-        <span class="window-title">The Scrolling Question &mdash; Document</span>
+        <span class="window-title">Why I built Unnatural</span>
         <span class="mode-badge" id="modeBadge" role="status" aria-live="polite"><span class="mode-dot"></span><span id="modeBadgeText">Traditional scrolling</span></span>
       </div>
-      <div class="demo-scroll" id="demoScroll" tabindex="0" aria-label="Simulated document. Scroll here to feel the difference. Use arrow keys or the scroll buttons below.">
+      <div class="demo-scroll" id="demoScroll" tabindex="0" aria-label="Simulated document: Why I built Unnatural. Scroll here to feel the difference. Use arrow keys or the scroll buttons below.">
         <article class="doc">
-          <p class="doc-kicker">A short essay, scrollable</p>
-          <h3>The Scrolling Question</h3>
-          <p>Every Mac has one global answer to a small question: when you move up, does the page move up with you, or away from you?</p>
-          <div class="doc-figure fig-a" aria-hidden="true"><span>01</span></div>
-          <p>On a trackpad, most people settle on <strong>natural</strong> scrolling &mdash; the page follows your fingers, like picking up a sheet of paper and sliding it around.</p>
-          <p>On a mouse, the habit is older. Wheel up, page up. The content moves the way the wheel turns &mdash; <strong>traditional</strong>.</p>
-          <div class="doc-figure fig-b" aria-hidden="true"><span>02</span></div>
-          <p>There is no wrong answer. There is only the answer you want <em>right now</em>, and macOS only lets you pick one at a time.</p>
-          <blockquote>&ldquo;Unnatural lets you change your mind with one click.&rdquo;</blockquote>
-          <p>Keep scrolling. Then go back up, and click the icon in the menu bar above. Notice what just changed &mdash; and what didn&rsquo;t.</p>
-          <div class="doc-figure fig-c" aria-hidden="true"><span>03</span></div>
-          <p class="doc-end">You&rsquo;ve reached the end. <span id="docEndHint">Scroll back up to try the other way.</span></p>
+          <h3>Why I built Unnatural</h3>
+          <p class="doc-lead">Apple thinks scrolling up should sometimes mean scrolling down.</p>
+          <p>I agree when I&rsquo;m using a trackpad. I disagree when I&rsquo;m using a mouse.</p>
+          <p>Every time I get to my office and plug my MacBook into my dock, I find myself opening System Settings to change the scrolling direction.</p>
+          <figure class="doc-illustration" aria-hidden="true">
+            <svg viewBox="0 0 560 210" width="100%" role="presentation">
+              <g fill="none" stroke="#33507a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="56" y="28" width="240" height="142" rx="10"/>
+                <path d="M72 44h208" opacity=".35"/>
+                <path d="M72 60h140" opacity=".35"/>
+                <path d="M72 76h170" opacity=".35"/>
+                <path d="M34 170h304l-14 16H48Z"/>
+                <path d="M24 198h512" opacity=".45"/>
+                <rect x="330" y="28" width="48" height="142" rx="8"/>
+                <circle cx="354" cy="56" r="6" fill="#0f9b8a" stroke="none"/>
+                <circle cx="354" cy="86" r="6" fill="#33507a" stroke="none"/>
+                <circle cx="354" cy="116" r="6" fill="#d98f2e" stroke="none"/>
+                <rect x="418" y="62" width="64" height="96" rx="32"/>
+                <line x1="450" y1="78" x2="450" y2="96" stroke="#0f9b8a" stroke-width="3"/>
+              </g>
+            </svg>
+          </figure>
+          <p>Then I go home and change it back.</p>
+          <p>So I built Unnatural.</p>
+          <p class="doc-sign">&mdash; Fahad Sami</p>
         </article>
       </div>
       <div class="demo-controls">
-        <p class="demo-hint" id="demoHint">Try it: click the icon above, then scroll.</p>
         <div class="scroll-btns">
-          <button type="button" id="scrollUpBtn" aria-label="Scroll the simulated document up">Scroll &uarr;</button>
-          <button type="button" id="scrollDownBtn" aria-label="Scroll the simulated document down">Scroll &darr;</button>
+          <button type="button" id="scrollUpBtn" aria-label="Scroll the simulated document up">Scroll up</button>
+          <button type="button" id="scrollDownBtn" aria-label="Scroll the simulated document down">Scroll down</button>
         </div>
       </div>
     </div>
@@ -124,110 +133,66 @@
       <p class="noscript-note">JavaScript is off, so the interactive simulation is paused. Here&rsquo;s Unnatural in action instead:</p>
       <img class="fallback-gif" src="demo.gif" alt="Unnatural switching between natural and traditional scrolling in the menu bar." width="720" height="450" loading="lazy">
     </noscript>
-    <p class="demo-note">Simulation only. The real app changes the system-wide setting &mdash; it doesn&rsquo;t detect devices or configure mouse and trackpad separately. It uses the direction your browser already uses as its baseline.</p>
   </div>
 </section>
 
-<!-- STORY -->
-<section class="story" aria-labelledby="story-title">
-  <div class="wrap narrow">
-    <h2 class="sr-only" id="story-title">The story</h2>
-    <blockquote class="story-text">
-      <p>Apple thinks scrolling up should sometimes mean scrolling down.</p>
-      <p>I agree when I&rsquo;m using a trackpad. I disagree when I&rsquo;m using a mouse.</p>
-      <p>Unnatural is a tiny macOS menu bar app that lets you change your mind with one click.</p>
-    </blockquote>
-    <p class="attribution">&mdash; Fahad Sami</p>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="features" id="features" aria-labelledby="features-title">
-  <div class="wrap">
-    <h2 id="features-title">Small on purpose.</h2>
-    <ul class="feature-list">
-      <li><span class="f-num">01</span><div><h3>One-click switching</h3><p>Click the menu bar icon. Natural becomes traditional, and back again.</p></div></li>
-      <li><span class="f-num">02</span><div><h3>Lives in the menu bar</h3><p>No window to manage. The icon is the app &mdash; and no Dock icon either.</p></div></li>
-      <li><span class="f-num">03</span><div><h3>Launch at login</h3><p>Opt in from the right-click menu, and Unnatural is ready when you are.</p></div></li>
-      <li><span class="f-num">04</span><div><h3>Nothing leaves your Mac</h3><p>No background network requests. No telemetry. No third-party dependencies.</p></div></li>
-      <li><span class="f-num">05</span><div><h3>Free &amp; open source</h3><p>MIT-licensed. Read the source, or build it yourself.</p></div></li>
-      <li><span class="f-num">06</span><div><h3>Honest about its limits</h3><p>One system-wide setting, shared by mouse and trackpad. No per-device tricks.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- INSTALL -->
+<!-- INSTALL + FAQ -->
 <section class="install" id="install" aria-labelledby="install-title">
   <div class="wrap">
-    <h2 id="install-title">Up and running in a minute.</h2>
+    <h2 id="install-title">Install Unnatural</h2>
     <div class="install-grid">
-      <ol class="steps">
-        <li><span class="step-num">1</span><div><h3>Download Unnatural.dmg</h3><p><a href="https://github.com/fahads/Unnatural/releases/latest/download/Unnatural.dmg">Grab the latest release</a> &mdash; about 404&nbsp;KB.</p></div></li>
-        <li><span class="step-num">2</span><div><h3>Open the disk image</h3><p>Double-click the downloaded <code>.dmg</code> to mount it.</p></div></li>
-        <li><span class="step-num">3</span><div><h3>Drag Unnatural into Applications</h3><p>It&rsquo;s just a drag-and-drop, like any other Mac app.</p></div></li>
-        <li><span class="step-num">4</span><div><h3>Open Unnatural from Applications</h3><p>Look for the icon in your menu bar. That&rsquo;s the whole app.</p></div></li>
-      </ol>
+      <div class="install-main">
+        <ol class="steps">
+          <li><span class="step-num" aria-hidden="true">1</span><p>Download and open Unnatural.dmg.</p></li>
+          <li><span class="step-num" aria-hidden="true">2</span><p>Drag Unnatural into Applications.</p></li>
+          <li><span class="step-num" aria-hidden="true">3</span><p>Open Unnatural from Applications.</p></li>
+        </ol>
+        <a class="btn btn-primary install-btn" href="https://github.com/fahads/Unnatural/releases/latest/download/Unnatural.dmg">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download for Mac
+        </a>
+      </div>
       <figure class="drag-illustration" aria-hidden="true">
         <svg viewBox="0 0 360 240" width="100%" role="presentation">
           <defs><linearGradient id="iBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="#121c30"/></linearGradient></defs>
           <rect x="10" y="10" width="340" height="220" rx="14" fill="url(#iBg)" stroke="#2c3d5e"/>
-          <g><rect x="48" y="70" width="88" height="88" rx="20" fill="#101726" stroke="#2c3d5e"/><g fill="#fff"><rect x="76" y="94" width="13" height="28"/><polygon points="82.5,89 74.5,97 90.5,97"/></g><g fill="#29d1cc"><rect x="94" y="100" width="13" height="28"/><polygon points="100.5,133 92.5,125 108.5,125"/></g><text x="92" y="182" fill="#a9b6c9" font-size="13" text-anchor="middle" font-family="inherit">Unnatural</text></g>
+          <g><rect x="48" y="70" width="88" height="88" rx="20" fill="#101726" stroke="#2c3d5e"/><g fill="#fff"><rect x="76" y="97" width="13" height="25"/><polygon points="82.5,89 74.5,97 90.5,97"/></g><g fill="#29d1cc"><rect x="94" y="100" width="13" height="25"/><polygon points="100.5,133 92.5,125 108.5,125"/></g><text x="92" y="182" fill="#a9b6c9" font-size="13" text-anchor="middle" font-family="inherit">Unnatural</text></g>
           <path d="M155 114h70" stroke="#47d6bd" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M218 104l14 10-14 10" fill="none" stroke="#47d6bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <g><path d="M248 88h72a10 10 0 0 1 10 10v64a10 10 0 0 1-10 10h-72a10 10 0 0 1-10-10v-64a10 10 0 0 1 10-10Z" fill="#22344f" stroke="#47d6bd" stroke-width="1.5"/><path d="M238 88a10 10 0 0 1 10-10h36l16 16h44a10 10 0 0 1 10 10v6h-116v-22Z" fill="#2c4466"/><text x="288" y="192" fill="#a9b6c9" font-size="13" text-anchor="middle" font-family="inherit">Applications</text></g>
         </svg>
         <figcaption>Drag it in. Done.</figcaption>
       </figure>
     </div>
-    <p class="disclosure">Unnatural is open source and <strong>has not been notarized by Apple</strong>. On first launch, macOS may ask whether you trust it. Prefer to inspect it first? <a href="https://github.com/fahads/Unnatural">Read the source on GitHub</a> &mdash; or build it yourself from the repository.</p>
+    <p class="disclosure">Unnatural is open source and hasn&rsquo;t been notarized by Apple. <a href="https://github.com/fahads/Unnatural">Read the source on GitHub</a> before you install it.</p>
     <details class="faq-item install-faq">
-      <summary>Why is macOS asking if I trust this app?</summary>
+      <summary>macOS won&rsquo;t let me open the app</summary>
       <div class="faq-body">
-        <p>The current release is locally signed and has not been notarized by Apple, so macOS can&rsquo;t verify the developer the usual way. If you trust the source, you can approve it through Apple&rsquo;s standard process:</p>
+        <p>If you trust the download, approve it through Apple&rsquo;s standard first-launch process:</p>
         <ol>
-          <li>Attempt to open Unnatural.</li>
-          <li>Open <strong>System Settings</strong>.</li>
-          <li>Select <strong>Privacy &amp; Security</strong>.</li>
-          <li>Find the message about Unnatural.</li>
-          <li>Choose <strong>Open Anyway</strong> and confirm if available.</li>
+          <li>Control-click Unnatural in Applications.</li>
+          <li>Choose <strong>Open</strong>.</li>
+          <li>Choose <strong>Open</strong> again to confirm.</li>
         </ol>
-        <p>If anything looks unfamiliar, don&rsquo;t approve it &mdash; <a href="https://github.com/fahads/Unnatural">inspect the source</a> or build it yourself instead.</p>
+        <p>If macOS still blocks it, open <strong>System Settings &rarr; Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>. If anything looks unfamiliar, don&rsquo;t approve it &mdash; inspect the source instead.</p>
       </div>
     </details>
   </div>
-</section>
 
-<!-- FAQ -->
-<section class="faq" id="faq" aria-labelledby="faq-title">
-  <div class="wrap narrow">
+  <div class="wrap narrow faq" id="faq">
     <h2 id="faq-title">Questions</h2>
-    <details class="faq-item"><summary>Is Unnatural free?</summary><div class="faq-body"><p>Yes. It&rsquo;s free and open source under the MIT license.</p></div></details>
-    <details class="faq-item"><summary>Does it work with any mouse?</summary><div class="faq-body"><p>It changes the system-wide scrolling preference, so it applies however you scroll &mdash; mouse or trackpad. The downloadable app targets Apple Silicon Macs; Intel builds haven&rsquo;t been tested.</p></div></details>
-    <details class="faq-item"><summary>Does it automatically switch when I connect a mouse?</summary><div class="faq-body"><p>No. Unnatural doesn&rsquo;t detect devices. You switch with one click, whenever you like.</p></div></details>
-    <details class="faq-item"><summary>Does it change scrolling for both my mouse and trackpad?</summary><div class="faq-body"><p>Yes &mdash; because macOS has a single global natural-scrolling setting shared by both. Unnatural toggles that one setting, not each device separately.</p></div></details>
-    <details class="faq-item"><summary>Can it launch automatically when I log in?</summary><div class="faq-body"><p>Yes. Right-click the menu bar icon and turn on <strong>Launch at Login</strong>.</p></div></details>
-    <details class="faq-item"><summary>Does it collect any data?</summary><div class="faq-body"><p>No. Unnatural makes no network requests, has no telemetry, and no third-party dependencies.</p></div></details>
-    <details class="faq-item"><summary>Does it work on Intel Macs?</summary><div class="faq-body"><p>The downloadable app currently targets Apple Silicon only. Intel Macs have not been tested. You can still build from source.</p></div></details>
-    <details class="faq-item"><summary>How do I uninstall it?</summary><div class="faq-body"><p>Turn off <strong>Launch at Login</strong> in the app&rsquo;s menu, quit Unnatural, then delete it from Applications. Building from source? Run <code>./uninstall.sh</code> in the repository.</p></div></details>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final-cta" aria-labelledby="final-title">
-  <div class="wrap">
-    <img src="assets/icon.svg" width="64" height="64" alt="" loading="lazy">
-    <h2 id="final-title">One click. That&rsquo;s it.</h2>
-    <a class="btn btn-primary" href="https://github.com/fahads/Unnatural/releases/latest/download/Unnatural.dmg">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-      Download for Mac
-    </a>
-    <p class="meta">Free &middot; Apple Silicon &middot; macOS 13+ &middot; v1.0.0</p>
+    <details class="faq-item"><summary>Does it automatically switch when I connect a mouse?</summary><div class="faq-body"><p>No. You switch manually with one click. The setting applies to both your mouse and trackpad.</p></div></details>
+    <details class="faq-item"><summary>Does it work on Intel Macs?</summary><div class="faq-body"><p>The downloadable version is built for Apple Silicon. Intel builds haven&rsquo;t been tested.</p></div></details>
+    <details class="faq-item"><summary>How do I uninstall it?</summary><div class="faq-body"><p>Disable Launch at Login, quit Unnatural, and move it from Applications to the Trash.</p></div></details>
   </div>
 </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Made by Fahad Sami.</p>
+    <div class="footer-copy">
+      <p>Free and open source. No telemetry. No Dock icon. Launch at login.</p>
+      <p>Made by Fahad Sami.</p>
+    </div>
     <nav aria-label="Footer">
       <a href="https://github.com/fahads/Unnatural" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/fahads/Unnatural/releases/latest" target="_blank" rel="noopener">Latest release</a>

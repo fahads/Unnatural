@@ -8,7 +8,6 @@
   var label = document.getElementById("toggleLabel");
   var iconMouse = document.getElementById("toggleIconMouse");
   var iconPad = document.getElementById("toggleIconPad");
-  var hint = document.getElementById("demoHint");
   var upBtn = document.getElementById("scrollUpBtn");
   var downBtn = document.getElementById("scrollDownBtn");
   if (!toggle || !pane) return;
@@ -17,19 +16,22 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var STEP = 220;
 
+  function setIcon(el, visible) {
+    // Explicit attribute toggling (works reliably for inline SVG).
+    if (visible) { el.removeAttribute("hidden"); }
+    else { el.setAttribute("hidden", ""); }
+  }
+
   function render() {
     toggle.setAttribute("aria-pressed", String(natural));
     toggle.setAttribute("aria-label", natural
       ? "Toggle scrolling mode. Currently natural, trackpad icon."
       : "Toggle scrolling mode. Currently traditional, mouse icon.");
     label.textContent = natural ? "Trackpad" : "Mouse";
-    iconMouse.hidden = natural;
-    iconPad.hidden = !natural;
+    setIcon(iconMouse, !natural);
+    setIcon(iconPad, natural);
     badge.classList.toggle("is-natural", natural);
     badgeText.textContent = natural ? "Natural scrolling" : "Traditional scrolling";
-    hint.textContent = natural
-      ? "Natural now: scroll down to move up the page — and vice versa."
-      : "Traditional now: scroll down to move down the page.";
   }
 
   toggle.addEventListener("click", function () {
@@ -43,29 +45,46 @@
     }
   });
 
-  // Wheel: only inside the demo pane (overscroll-behavior: contain keeps
-  // page scrolling outside it). In natural mode we invert the baseline.
+  // Wheel: invert in natural mode, but only intercept while the pane can
+  // still move in the requested simulated direction. At a boundary, leave
+  // the event alone so the visitor scrolls the outer page. Ignore zoom
+  // (Ctrl/Cmd), horizontal gestures, and unrelated input.
   pane.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || e.metaKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var delta = e.deltaY;
+    if (e.deltaMode === 1) delta *= 16;
+    else if (e.deltaMode === 2) delta *= pane.clientHeight;
+    if (delta === 0) return;
+    var effective = natural ? -delta : delta;
+    var max = pane.scrollHeight - pane.clientHeight;
+    if (max <= 0) return;
+    if (effective > 0 && pane.scrollTop >= max - 1) return;
+    if (effective < 0 && pane.scrollTop <= 0) return;
     e.preventDefault();
-    pane.scrollTop += natural ? -e.deltaY : e.deltaY;
+    pane.scrollTop += effective;
   }, { passive: false });
 
+  // Scroll buttons move the document visually, in either mode.
   function nudge(down) {
-    // Buttons simulate a wheel gesture, so they follow the current mode:
-    // "Scroll down" in natural mode moves the page up.
-    var delta = (natural ? -1 : 1) * (down ? STEP : -STEP);
-    pane.scrollBy({ top: delta, behavior: reduced ? "auto" : "smooth" });
+    pane.scrollBy({ top: down ? STEP : -STEP, behavior: reduced ? "auto" : "smooth" });
     pane.focus({ preventScroll: true });
   }
   upBtn.addEventListener("click", function () { nudge(false); });
   downBtn.addEventListener("click", function () { nudge(true); });
 
+  // Keyboard arrows / Page keys act as simulated wheel gestures, so they
+  // invert in natural mode. Home / End are absolute positions.
   pane.addEventListener("keydown", function (e) {
     var page = pane.clientHeight * 0.8;
-    if (e.key === "ArrowDown") { e.preventDefault(); nudge(true); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); nudge(false); }
-    else if (e.key === "PageDown") { e.preventDefault(); pane.scrollBy({ top: (natural ? -page : page), behavior: reduced ? "auto" : "smooth" }); }
-    else if (e.key === "PageUp") { e.preventDefault(); pane.scrollBy({ top: (natural ? page : -page), behavior: reduced ? "auto" : "smooth" }); }
+    function by(d) {
+      e.preventDefault();
+      pane.scrollBy({ top: natural ? -d : d, behavior: reduced ? "auto" : "smooth" });
+    }
+    if (e.key === "ArrowDown") by(STEP);
+    else if (e.key === "ArrowUp") by(-STEP);
+    else if (e.key === "PageDown") by(page);
+    else if (e.key === "PageUp") by(-page);
     else if (e.key === "Home") { e.preventDefault(); pane.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); }
     else if (e.key === "End") { e.preventDefault(); pane.scrollTo({ top: pane.scrollHeight, behavior: reduced ? "auto" : "smooth" }); }
   });
@@ -83,4 +102,10 @@
   }
 
   render();
+
+  // Start partway through the document so either direction works at once.
+  requestAnimationFrame(function () {
+    var max = pane.scrollHeight - pane.clientHeight;
+    if (max > 0) pane.scrollTop = Math.round(max * 0.35);
+  });
 })();
