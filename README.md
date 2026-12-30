@@ -6,17 +6,20 @@ I agree when I'm using a trackpad. I disagree when I'm using a mouse.
 
 Unnatural is a tiny macOS menu bar app that lets you change your mind with one click.
 
-## Features
+🌐 Website: https://fahads.github.io/Unnatural/
 
-- One-click natural scrolling toggle
-- Native macOS menu bar application
-- Live scrolling direction changes
-- Launch at login
-- No Dock icon
-- No third-party dependencies
-- No telemetry or background network requests
+⬇️ [Download Unnatural.dmg](https://github.com/fahads/Unnatural/releases/latest/download/Unnatural.dmg) — free, Apple Silicon, macOS 13+.
 
 ## Installation
+
+1. [Download Unnatural.dmg](https://github.com/fahads/Unnatural/releases/latest/download/Unnatural.dmg).
+2. Open the disk image.
+3. Drag Unnatural into Applications.
+4. Open Unnatural from Applications.
+
+The current release is locally signed and has not been notarized by Apple, so macOS may ask if you trust it on first launch. If you trust the source, approve it via System Settings → Privacy & Security → Open Anyway. See the [website](https://fahads.github.io/Unnatural/) for details.
+
+## Build from source
 
 Requires Apple's Command Line Tools (`xcode-select --install`).
 
@@ -29,6 +32,16 @@ cd Unnatural
 The installer builds Unnatural, installs it in ~/Applications, and launches it. No administrator privileges required.
 
 If you're updating an existing installation, quit Unnatural first.
+
+## Features
+
+- One-click natural scrolling toggle
+- Native macOS menu bar application
+- Live scrolling direction changes
+- Launch at login
+- No Dock icon
+- No third-party dependencies
+- No telemetry or background network requests
 
 ## Usage
 
